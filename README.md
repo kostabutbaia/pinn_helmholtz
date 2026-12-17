@@ -207,7 +207,7 @@ $$\forall x_0\in\partial\Omega : u\lbrack h\rbrack(x_0)+\frac{1}{2}h(x_0)=g(x_0)
 
 $h(x)$ is the unknown boundary density, approximated by a neural network. The PDE is satisfied exactly inside the domain by construction. The training finds the density function by minimizing the loss function:
 
-$$L(\theta)=\frac{1}{N_b}\sum_{i=1}^{N_b}\lbrack u\lbrack h_\theta\rbrack(\bold{x}_i)+\frac{1}{2}h(\bold{x}_i)-g(\bold{x}_i)\rbrack^2$$
+$$L(\theta)=\frac{1}{N_b}\sum_{i=1}^{N_b}\lbrack u\lbrack h_\theta\rbrack(x_i)+\frac{1}{2}h(x_i)-g(x_i)\rbrack^2$$
 
 **Setup:** $k=15$, $u(x,1)=\sin(2\pi x)$, 4 hidden layers of 50 nodes, $\tanh$ activation, Xavier init, $N=50$ boundary quadrature points, 5000 Adam epochs.
 
