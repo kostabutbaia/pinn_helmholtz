@@ -44,7 +44,7 @@ All derivatives are computed via **automatic differentiation** (PyTorch autograd
 
 For high-frequency solutions, the SIREN weight initialization scheme is used:
 
-$$W \sim \mathcal{U}\!\left(-\tfrac{1}{\omega}, \tfrac{1}{\omega}\right), \qquad \omega = 30$$
+$$W \sim U\left(-\tfrac{1}{\omega}, \tfrac{1}{\omega}\right), \qquad \omega = 30$$
 
 with the input scaled as $\omega \cdot \mathbf{x}$ before the first layer.
 
@@ -201,21 +201,13 @@ $$\lambda^{n+1} = \lambda^n - \eta_\lambda \,\nabla_\lambda \mathcal{L}$$
 
 In our case for solving the 2D dirichlet problem on $\Omega=[0,1]^2$ with boundary condition $g(x)$ defined as $u(x,1)=\sin(2\pi x)$ and zeros on other edges, We can express it’s solution $u(x)$ using the double layer potential along with it’s jump condition on the boundaries. The neural network is trained to learn the density function $h$ which is present in the double layer potential. So the solution on region $\Omega$ can be expressed as
 
-$$\forall x\in\Omega : u[h](x)=\int_{\Omega}h(y)\frac{\partial \phi(x,y)}{\partial n_y}ds_y$$
+$$\forall x\in\Omega : u\left[h\right](x)=\int_{\Omega}h(y)\frac{\partial \phi(x,y)}{\partial n_y}ds_y$$
 
-$$
-\forall x_0\in\partial\Omega : u[h](x_0)+\frac{1}{2}h(x_0)=g(x_0)
-$$
-
-
+$$\forall x_0\in\partial\Omega : u\left[h\right](x_0)+\frac{1}{2}h(x_0)=g(x_0)$$
 
 $h(x)$ is the unknown boundary density, approximated by a neural network. The PDE is satisfied exactly inside the domain by construction. The training finds the density function by minimizing the loss function:
 
-$$
-L(\theta)=\frac{1}{N_b}\sum_{i=1}^{N_b}\left[u[h_\theta](\bold{x}_i)+\frac{1}{2}h(\bold{x}_i)-g(\bold{x}_i)\right]^2
-$$
-
-
+$$L(\theta)=\frac{1}{N_b}\sum_{i=1}^{N_b}\left[u\left[h_\theta\right](\bold{x}_i)+\frac{1}{2}h(\bold{x}_i)-g(\bold{x}_i)\right]^2$$
 
 **Setup:** $k=15$, $u(x,1)=\sin(2\pi x)$, 4 hidden layers of 50 nodes, $\tanh$ activation, Xavier init, $N=50$ boundary quadrature points, 5000 Adam epochs.
 
